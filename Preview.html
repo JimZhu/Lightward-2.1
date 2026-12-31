@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightward · 布局预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;background:#e3e9ee;color:#192635}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px;background:white}
+strong{padding:0 8px}button,select{font:inherit;cursor:pointer;padding:7px 10px;border:0;background:#edf1f5;border-radius:7px}
+[aria-pressed=true]{background:#1267c6;color:white}
+main{display:grid;place-items:center;overflow:hidden}
+article{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 0 0 8px #181a1e,0 0 0 10px #838a94,0 8px 26px #19263524}
+article[data-camera]::after{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:116px;height:32px;border-radius:24px;background:#111;pointer-events:none}
+article[data-camera=notch]::after{top:0;width:152px;height:30px;border-radius:0 0 18px 18px}
+article[data-camera=side]::after{top:50%;left:0;transform:translateY(-50%);width:30px;height:125px;border-radius:0 20px 20px 0}
+iframe{width:100%;height:100%;border:0}
+aside{position:absolute;background:#2530473b;pointer-events:none}
+.status{position:absolute;right:11px;top:12px;width:42px;height:126px;border-radius:22px;background:#18233210;pointer-events:none}
+.status::before{content:"";display:block;margin:10px auto;width:16px;height:16px;border-radius:50%;background:#18233270}
+</style>
+<header><strong>Lightward 2.1</strong><select aria-label="设备"><option>iPhone Duo</option></select><button id="rotate" hidden>横屏</button></header>
+<main><article><iframe title="Lightward" src="Web/index.html?preview=apple-map"></iframe><aside></aside><div class="status" title="模拟系统保留区域"></div></article></main>
+<script src="preview-devices.js"></script>
+<script>
+const header=document.querySelector("header"), shell=document.querySelector("article"), child=document.querySelector("iframe");
+const picker=document.querySelector("select"), rotate=document.querySelector("#rotate");
+let mode="外屏", landscape=false;
+for(const [name,w,h] of screens) picker.add(new Option(name+" ("+w+" × "+h+")",name));
+picker.onchange=()=>{landscape=false;draw()};
+rotate.onclick=()=>{landscape=!landscape;draw()};
+function draw(){
+ const duo=picker.selectedIndex===0;
+ const viewport=previewViewport(duo?mode:picker.value,landscape);
+ const {w,h,x,y,fw,fh,sideBar}=viewport;
+ rotate.hidden=duo;
+ rotate.textContent=landscape?"竖屏":"横屏";
+ if(duo||picker.selectedIndex===1) delete shell.dataset.camera;
+ else shell.dataset.camera=landscape?"side":viewport.top>=59?"island":"notch";
+ document.querySelectorAll("[data-pose]").forEach(b=>{b.hidden=!duo;b.setAttribute("aria-pressed",b.textContent===mode)});
+ const height=Math.max(120,innerHeight-header.offsetHeight-42);
+ const scale=Math.min(1,(innerWidth-42)/w,height/h);
+ document.querySelector("main").style.height=(height+42)+"px";
+ Object.assign(shell.style,{width:w+"px", height:h+"px",transform:"scale("+scale+")",gridArea:"1/1"});
+ document.querySelector("main").style.gridTemplate="100% / 100%";
+ Object.assign(document.querySelector("aside").style,{left:x+"px",top:y+"px",width:fw+"px",height:fh+"px"});
+ document.querySelector(".status").hidden=!sideBar;
+ child.contentWindow.postMessage({type:"storm-preview",viewport},"*");
+}
+for(const name in poses){
+ const b=document.createElement("button");
+ b.dataset.pose=name;
+ b.textContent=name; b.onclick=()=>{mode=name;draw()};header.append(b);
+}
+window.addEventListener("message",e=>{if(e.source===child.contentWindow && e.data?.type==="storm-ready") draw()});
+child.onload=draw;window.onresize=draw;draw();
+</script>
+</html>

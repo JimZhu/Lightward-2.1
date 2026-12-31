@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lightward · 全球勘景点位图</title>
+  <link rel="preconnect" href="https://server.arcgisonline.com">
+  <link rel="preconnect" href="https://services.arcgisonline.com">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="duo.css">
+  <link rel="stylesheet" href="releases.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="map-stage" aria-label="全球勘景点位图">
+      <div id="map" class="map-canvas"></div>
+
+      <div class="map-layer-switch glass" aria-label="地图图层">
+        <button class="layer-button" type="button" data-map-layer="apple">苹果地图</button>
+        <button class="layer-button active" type="button" data-map-layer="street">OpenStreet Map</button>
+        <button class="layer-button" type="button" data-map-layer="satellite">卫星地图</button>
+      </div>
+
+      <div id="route-switcher" class="route-switcher glass hidden" aria-label="当前路线">
+        <span class="route-switcher-mark" aria-hidden="true"></span>
+        <label>
+          <small>当前路线</small>
+          <select id="active-route-select" aria-label="切换路线"></select>
+        </label>
+        <span id="active-route-stats" class="route-switcher-stats"></span>
+        <button id="share-active-route" type="button" title="导出分享" aria-label="导出分享" aria-haspopup="dialog">
+          <!-- Lucide share -->
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v13m-5-8 5-5 5 5M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          </svg>
+        </button>
+        <button id="open-route-detail" class="route-detail-open" type="button" aria-label="查看路线详情" title="查看路线详情">›</button>
+        <button id="clear-active-route" type="button" aria-label="隐藏路线" title="隐藏路线">×</button>
+      </div>
+
+      <div id="collection-map-filter" class="collection-map-filter glass hidden" aria-label="收藏夹地图筛选">
+        <span aria-hidden="true">★</span>
+        <div><small>地图仅显示</small><strong id="collection-filter-name"></strong></div>
+        <span id="collection-filter-count"></span>
+        <button id="clear-collection-filter" type="button" aria-label="显示全部点位" title="显示全部点位">×</button>
+      </div>
+
+      <div class="map-orbit-controls glass" aria-label="地球浏览控制">
+        <button class="orbit-button orbit-reset" type="button" data-map-locate aria-label="定位到我的位置" title="定位到我的位置">
+          <!-- Lucide navigation -->
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/>
+          </svg>
+        </button>
+      </div>
+
+      <footer class="map-info-bar" aria-label="地图信息">
+        <a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener">地图数据 © 2026</a>
+        <span>Esri</span>
+        <a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" target="_blank" rel="noopener">条款</a>
+        <a href="https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement" target="_blank" rel="noopener">隐私权</a>
+        <button type="button" data-product-feedback>发送产品反馈</button>
+        <span class="map-scale-slot" data-map-scale></span>
+      </footer>
+
+      <header class="topbar glass">
+        <a class="brand" href="#" aria-label="Lightward">
+          <span class="brand-mark"></span>
+          <span>
+            <strong>Lightward</strong>
+            <small>全球勘景点位图</small>
+          </span>
+        </a>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="搜索点位，或询问 AI" autocomplete="off" aria-controls="search-popover" aria-expanded="false">
+          <button id="search-ai" class="search-ai-button" type="button" aria-label="使用豆包搜索" title="使用豆包搜索">豆包</button>
+          <div id="search-popover" class="search-popover hidden" aria-label="搜索结果" aria-live="polite"></div>
+        </div>
+
+        <nav class="segments" aria-label="点位类型">
+          <button class="segment active" type="button" data-filter="all">全部</button>
+          <button class="segment" type="button" data-filter="landscape">自然</button>
+          <button class="segment" type="button" data-filter="urban">城市</button>
+          <button class="segment" type="button" data-filter="coast">海岸</button>
+          <button class="segment" type="button" data-filter="desert">荒漠</button>
+        </nav>
+
+        <div class="top-actions">
+          <button id="locate" class="icon-action" type="button" aria-label="定位" title="定位">
+            <span class="target-icon"></span>
+          </button>
+          <button id="open-submit" class="submit-action" type="button" aria-label="添加点位" title="添加点位">
+            <!-- Lucide map-pin-plus, see vendor/LUCIDE-LICENSE.txt -->
+            <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M16 18h6M19 15v6" />
+            </svg>
+            <span>添加点位</span>
+          </button>
+          <button id="open-profile" class="profile-action" type="button" aria-label="打开我的页面" title="我的页面">
+            <span>S</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="spot-rail glass" aria-label="点位列表" id="library">
+        <button type="button" class="grip" aria-label="展开点位列表" aria-expanded="false"></button>
+        <div class="rail-head">
+          <div>
+            <span class="eyebrow">全球勘景点位图</span>
+            <h1>Lightward</h1>
+          </div>
+          <span id="spot-count" class="count-pill">10</span>
+        </div>
+        <div class="route-planner-actions">
+          <button id="route-select-toggle" class="route-select-toggle" type="button">
+            <span class="route-line-icon" aria-hidden="true"></span>
+            <span>规划路线</span>
+          </button>
+          <span id="route-selected-count" class="route-selected-count hidden">已选 0 个</span>
+        </div>
+        <section id="route-builder" class="route-builder hidden" aria-label="路线编辑">
+          <div class="route-builder-fields">
+            <input id="route-name" type="text" maxlength="40" placeholder="路线名称，例如：南非拍摄规划" aria-label="路线名称">
+            <select id="route-category" aria-label="路线分类">
+              <option value="拍摄计划">拍摄计划</option>
+              <option value="旅行路线">旅行路线</option>
+              <option value="收藏清单">收藏清单</option>
+            </select>
+          </div>
+          <div id="route-selected-list" class="route-selected-list"></div>
+          <div class="route-builder-footer">
+            <button id="route-clear" class="route-clear" type="button">清空</button>
+            <button id="route-generate" class="route-generate" type="button" disabled>生成路线</button>
+          </div>
+        </section>
+        <div id="spot-list" class="spot-list"></div>
+      </aside>
+
+      <aside id="detail" class="detail-sheet glass" aria-label="点位详情"></aside>
+      <button id="panel-restore" type="button" hidden aria-controls="library detail" aria-expanded="false" aria-label="展开信息栏">
+        <!-- Lucide chevron-up, see vendor/LUCIDE-LICENSE.txt -->
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+      </button>
+      <div id="panel-divider" hidden role="separator" tabindex="0" aria-orientation="vertical"
+           aria-controls="library detail" aria-label="调整信息栏宽度" title="左右拖动调整宽度，双击恢复默认"></div>
+      <button id="panel-toggle" type="button" hidden aria-controls="library detail" aria-expanded="true" aria-label="收起信息栏">
+        <!-- Lucide chevron-right, see vendor/LUCIDE-LICENSE.txt -->
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <dialog id="submit-dialog" class="submit-dialog">
+    <form id="submit-form" method="dialog">
+      <header>
+        <div>
+          <span class="eyebrow">Contribution</span>
+          <h2>添加点位</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div class="form-grid">
+        <label>点位名称
+          <input name="name" required placeholder="例如：日落桥位">
+        </label>
+        <label>城市
+          <input name="city" placeholder="例如：Seattle">
+        </label>
+        <label>州 / 省
+          <input name="province" placeholder="例如：Washington">
+        </label>
+        <label>国家
+          <select id="country-select" name="country">
+            <option value="">暂不选择</option>
+          </select>
+        </label>
+        <label class="full">街道 / 地址描述
+          <input name="address" required placeholder="街道地址、入口、停车场或集合点">
+        </label>
+        <label>邮编
+          <input name="postalCode" inputmode="numeric" autocomplete="postal-code" placeholder="例如：98101">
+        </label>
+        <label>纬度
+          <input name="lat" inputmode="decimal" placeholder="47.6062">
+        </label>
+        <label>经度
+          <input name="lng" inputmode="decimal" placeholder="-122.3321">
+        </label>
+        <label>照片日期
+          <input name="date" type="date">
+        </label>
+        <label>题材
+          <select name="category">
+            <option value="">暂不选择</option>
+            <option value="landscape">自然</option>
+            <option value="urban">城市</option>
+            <option value="coast">海岸</option>
+            <option value="desert">荒漠</option>
+          </select>
+        </label>
+        <label class="full">标签 / 适合拍摄类型
+          <input name="tags" placeholder="例如：日落、长焦、人像、停车近">
+        </label>
+        <label class="full">现场状态
+          <textarea name="note" rows="3" placeholder="光线、遮挡、封闭、人流、停车等"></textarea>
+        </label>
+      </div>
+
+      <footer>
+        <span id="submit-status"></span>
+        <button class="soft-button" type="button" data-cancel>取消</button>
+        <button class="blue-button" type="submit">提交</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="profile-dialog" class="profile-dialog">
+    <div class="profile-shell">
+      <header class="profile-header">
+        <div class="profile-identity">
+          <span id="profile-avatar" class="profile-avatar">S</span>
+          <div>
+            <span class="eyebrow">My Map</span>
+            <h2>我的页面</h2>
+            <p id="profile-identity-line">Storm Explorer · 勘景计划者</p>
+          </div>
+        </div>
+        <button class="dialog-close" type="button" data-close-profile aria-label="关闭">×</button>
+      </header>
+      <nav class="profile-tabs" aria-label="我的页面分类">
+        <button class="active" type="button" data-profile-tab="profile">个人资料</button>
+        <button type="button" data-profile-tab="routes">我的路线</button>
+        <button type="button" data-profile-tab="favorites">已收藏</button>
+        <button type="button" data-profile-tab="contributions">已贡献</button>
+        <button type="button" data-profile-tab="settings">设置</button>
+      </nav>
+      <div id="profile-content" class="profile-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="route-detail-dialog" class="route-detail-dialog">
+    <div class="route-detail-shell">
+      <header>
+        <div>
+          <span class="eyebrow">Route Detail</span>
+          <h2 id="route-detail-title">路线详情</h2>
+          <p id="route-detail-summary"></p>
+        </div>
+        <div class="route-detail-header-actions">
+          <button id="share-detail-route" class="route-export-button" type="button" title="导出分享" aria-label="导出分享" aria-haspopup="dialog">
+            <span>导出分享</span>
+          </button>
+          <button class="dialog-close" type="button" data-close-route-detail aria-label="关闭">×</button>
+        </div>
+      </header>
+      <div id="route-detail-stops" class="route-detail-stops"></div>
+    </div>
+  </dialog>
+
+  <dialog id="route-share" aria-labelledby="share-title">
+    <header>
+      <div><h2 id="share-title">导出分享</h2><p id="share-summary"></p></div>
+      <button class="dialog-close" type="button" aria-label="关闭导出分享">×</button>
+    </header>
+    <div class="share-options">
+      <button type="button" data-provider="apple">Apple Maps</button>
+      <button type="button" data-provider="google">Google Maps</button>
+      <button type="button" data-provider="amap">高德地图</button>
+      <button type="button" id="export-route-image"><span>分享路线快照</span></button>
+      <button type="button" id="share-route-link">分享路线链接<small>Google Maps</small></button>
+    </div>
+    <div id="share-segments" hidden>
+      <button type="button" id="share-back">‹ 返回</button>
+      <nav aria-label="选择路线分段"></nav>
+    </div>
+    <p id="share-status" role="status"></p>
+  </dialog>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="muse.js"></script>
+  <script src="doubao.js"></script>
+  <script src="apple-map.js"></script>
+  <script src="releases.js"></script>
+  <script src="app.js"></script>
+  <script src="route-share.js"></script>
+  <script src="duo.js"></script>
+</body>
+</html>

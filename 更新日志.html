@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lightward · 更新日志</title>
+  <link rel="stylesheet" href="Web/releases.css">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0 auto;padding:32px 16px 60px;max-width:760px;color:#192734;font:15px/1.5 system-ui,sans-serif}
+    header {padding:0 12px 18px}
+    h1 {font-size:26px;margin:0 0 5px}
+    p {margin:0;color:#627181;font-size:13px}
+    summary:hover {background:#1683ff0a}
+    .release-preview img {max-height:400px}
+  </style>
+</head>
+<body>
+  <header><h1>Lightward 更新日志</h1><p>全球勘景点位图 · iOS 与网页版</p></header>
+  <main></main>
+  <script src="Web/releases.js"></script>
+  <script>document.querySelector("main").innerHTML = releaseHistory("Web/assets/releases/");</script>
+</body>
+</html>

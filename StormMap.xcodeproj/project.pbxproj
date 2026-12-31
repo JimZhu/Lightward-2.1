@@ -1,0 +1,207 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EE0000000000000000000019 /* AppleMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000018 /* AppleMap.swift */; };
+		EE000000000000000000000C /* StormMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000005 /* StormMap.swift */; };
+		EE000000000000000000000D /* Web in Resources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000006 /* Web */; };
+		EE000000000000000000000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000000E /* Assets.xcassets */; };
+		EE0000000000000000000017 /* Lightward.icon in Resources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000016 /* Lightward.icon */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		EE0000000000000000000018 /* AppleMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMap.swift; sourceTree = "<group>"; };
+		EE0000000000000000000005 /* StormMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StormMap.swift; sourceTree = "<group>"; };
+		EE0000000000000000000006 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		EE0000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EE0000000000000000000008 /* StormMap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = StormMap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE000000000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EE0000000000000000000016 /* Lightward.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Lightward.icon; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EE000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		EE0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				EE0000000000000000000005 /* StormMap.swift */,
+				EE0000000000000000000018 /* AppleMap.swift */,
+				EE0000000000000000000006 /* Web */,
+				EE0000000000000000000007 /* Info.plist */,
+				EE000000000000000000000E /* Assets.xcassets */,
+				EE0000000000000000000016 /* Lightward.icon */,
+				EE0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EE0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE0000000000000000000008 /* StormMap.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE0000000000000000000004 /* StormMap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE0000000000000000000011 /* Build configuration list for PBXNativeTarget "StormMap" */;
+			buildPhases = (
+				EE0000000000000000000009 /* Sources */,
+				EE000000000000000000000A /* Frameworks */,
+				EE000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StormMap;
+			productName = StormMap;
+			productReference = EE0000000000000000000008 /* StormMap.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EE0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = EE0000000000000000000010 /* Build configuration list for PBXProject "StormMap" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = EE0000000000000000000002;
+			productRefGroup = EE0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE0000000000000000000004 /* StormMap */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE000000000000000000000D /* Web in Resources */,
+				EE000000000000000000000F /* Assets.xcassets in Resources */,
+				EE0000000000000000000017 /* Lightward.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EE0000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE000000000000000000000C /* StormMap.swift in Sources */,
+				EE0000000000000000000019 /* AppleMap.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		EE0000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EE0000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EE0000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Lightward;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QTPLC7H639;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimzhu.scout.duo202612;
+				PRODUCT_NAME = StormMap;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EE0000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Lightward;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QTPLC7H639;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jimzhu.scout.duo202612;
+				PRODUCT_NAME = StormMap;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EE0000000000000000000010 /* Build configuration list for PBXProject "StormMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000012 /* Debug */,
+				EE0000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE0000000000000000000011 /* Build configuration list for PBXNativeTarget "StormMap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE0000000000000000000014 /* Debug */,
+				EE0000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EE0000000000000000000001 /* Project object */;
+}
